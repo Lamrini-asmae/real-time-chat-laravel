@@ -61,4 +61,7 @@ class User extends Authenticatable
             ->map(fn ($word) => Str::substr($word, 0, 1))
             ->implode('');
     }
+    public function chats(){
+        return $this->hasMany(Chat::class, 'user_one_id')->orWhere('user_two_id', $this->id);
+    }
 }
